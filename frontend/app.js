@@ -1,22 +1,55 @@
 // The address of your live backend API
 const API_URL = 'http://localhost:5000/api/products';
 
-// Grab the empty div from index.html where cards will go
+// Grab elements from index.html
 const productList = document.getElementById('product-list');
+const cartCountEl = document.getElementById('cart-count');
 
-// Function to ask the backend for products and display them
+// Helper: Load the cart array from localStorage (or start with an empty list)
+function getCart() {
+    return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+// Helper: Save the cart array back to localStorage
+function saveCart(cart) {
+    localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+// Update the "Cart (X)" number in the navbar
+function updateCartCount() {
+    const cart = getCart();
+    // Add up the quantity of every item in the cart
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    if (cartCountEl) {
+        cartCountEl.textContent = totalItems;
+    }
+}
+
+// Add a product to the cart
+function addToCart(id, name, price, image_url) {
+    const cart = getCart();
+
+    // Check if this product is already in the cart
+    const existingItem = cart.find(item => item.id === id);
+
+    if (existingItem) {
+        existingItem.quantity += 1; // Just increase quantity
+    } else {
+        cart.push({ id, name, price, image_url, quantity: 1 }); // Add new item
+    }
+
+    saveCart(cart);
+    updateCartCount();
+}
+
+// Fetch products from backend and display them
 async function loadProducts() {
     try {
-        // 1. Call the API (like ordering from the waiter)
         const response = await fetch(API_URL);
-
-        // 2. Convert the response into a JavaScript list of objects
         const products = await response.json();
 
-        // 3. Clear the "Loading products..." text
         productList.innerHTML = '';
 
-        // 4. Loop through each product and build a card
         products.forEach(product => {
             const card = document.createElement('div');
             card.className = 'product-card';
@@ -28,7 +61,7 @@ async function loadProducts() {
                     <p class="description">${product.description}</p>
                     <p class="price">₹${product.price}</p>
                 </div>
-                <button onclick="addToCart(${product.id}, '${product.name}', ${product.price})">
+                <button onclick="addToCart(${product.id}, '${product.name}', ${product.price}, '${product.image_url}')">
                     Add to Cart
                 </button>
             `;
@@ -41,10 +74,6 @@ async function loadProducts() {
     }
 }
 
-// Temporary placeholder for our next step (Shopping Cart)
-function addToCart(id, name, price) {
-    alert(`${name} added! (We'll build the real cart next.)`);
-}
-
-// Run the function as soon as the page opens
+// Run when the page opens
+updateCartCount();
 loadProducts();
