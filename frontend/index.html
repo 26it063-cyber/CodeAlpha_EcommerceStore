@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top navigation bar -->
+    <header class="navbar">
+        <h1>CodeAlpha Store</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#" id="cart-link">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <!-- Main area where JavaScript will insert product cards -->
+    <main class="container">
+        <h2>Our Products</h2>
+        <div id="product-list" class="product-grid">
+            <p>Loading products...</p>
+        </div>
+    </main>
+
+    <!-- Connect our JavaScript file -->
+    <script src="app.js"></script>
+</body>
+</html>
