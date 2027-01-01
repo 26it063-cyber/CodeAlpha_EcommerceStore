@@ -26,8 +26,32 @@
             <h3>Total: ₹<span id="cart-total">0.00</span></h3>
             <button id="checkout-btn" class="checkout-btn">Proceed to Checkout</button>
         </div>
-    </main>
 
+        <!-- Checkout Form (hidden until user clicks Proceed to Checkout) -->
+        <div id="checkout-section" class="checkout-section" style="display: none;">
+            <h3>Shipping Details</h3>
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="customer-name">Full Name</label>
+                    <input type="text" id="customer-name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="customer-email">Email</label>
+                    <input type="email" id="customer-email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="shipping-address">Shipping Address</label>
+                    <textarea id="shipping-address" rows="3" required placeholder="Enter your delivery address"></textarea>
+                </div>
+                <button type="submit" class="checkout-btn">Place Order</button>
+            </form>
+        </div>
+
+        <!-- Order Confirmation Message (hidden until order succeeds) -->
+        <div id="order-confirmation" class="order-confirmation" style="display: none;"></div>
+
+    </main>
+   
     <script src="cart.js"></script>
 </body>
 </html>
