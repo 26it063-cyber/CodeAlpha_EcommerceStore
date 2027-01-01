@@ -80,6 +80,59 @@ app.post('/api/orders', (req, res) => {
     });
 });
 
+// Get all orders with their items
+app.get('/api/orders', (req, res) => {
+    const sql = `
+        SELECT 
+            o.id AS order_id,
+            o.customer_name,
+            o.customer_email,
+            o.shipping_address,
+            o.total_price,
+            o.created_at,
+            oi.product_id,
+            oi.quantity,
+            oi.price,
+            p.name AS product_name
+        FROM orders o
+        LEFT JOIN order_items oi ON o.id = oi.order_id
+        LEFT JOIN products p ON oi.product_id = p.id
+        ORDER BY o.created_at DESC
+    `;
+
+    db.query(sql, (err, results) => {
+        if (err) {
+            console.error('Error fetching orders:', err);
+            return res.status(500).json({ error: 'Database error fetching orders.' });
+        }
+
+        const ordersMap = {};
+        results.forEach(row => {
+            if (!ordersMap[row.order_id]) {
+                ordersMap[row.order_id] = {
+                    order_id: row.order_id,
+                    customer_name: row.customer_name,
+                    customer_email: row.customer_email,
+                    shipping_address: row.shipping_address,
+                    total_price: row.total_price,
+                    created_at: row.created_at,
+                    items: []
+                };
+            }
+            if (row.product_id) {
+                ordersMap[row.order_id].items.push({
+                    product_id: row.product_id,
+                    product_name: row.product_name || `Product #${row.product_id}`,
+                    quantity: row.quantity,
+                    price: row.price
+                });
+            }
+        });
+
+        res.json(Object.values(ordersMap));
+    });
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
