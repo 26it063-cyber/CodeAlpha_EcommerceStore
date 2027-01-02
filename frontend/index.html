@@ -20,6 +20,15 @@
     <!-- Main area where JavaScript will insert product cards -->
     <main class="container">
         <h2>Our Products</h2>
+        <div class="filter-bar">
+    <input type="text" id="search-input" placeholder="Search products...">
+    <select id="sort-select">
+        <option value="default">Sort by: Default</option>
+        <option value="low-to-high">Price: Low to High</option>
+        <option value="high-to-low">Price: High to Low</option>
+        <option value="name-asc">Name: A to Z</option>
+    </select>
+</div>
         <div id="product-list" class="product-grid">
             <p>Loading products...</p>
         </div>
