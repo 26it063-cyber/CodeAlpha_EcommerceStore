@@ -57,7 +57,9 @@ async function loadProducts() {
             card.innerHTML = `
                 <img src="${product.image_url}" alt="${product.name}">
                 <div>
-                    <h3>${product.name}</h3>
+                    <a href="product.html?id=${product.id}" style="text-decoration:none; color:inherit;">
+    <h3>${product.name}</h3>
+</a>
                     <p class="description">${product.description}</p>
                     <p class="price">₹${product.price}</p>
                 </div>

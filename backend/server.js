@@ -34,6 +34,21 @@ app.get('/api/products', (req, res) => {
     });
 });
 
+// Get a single product by ID
+app.get('/api/products/:id', (req, res) => {
+    const productId = req.params.id;
+    db.query('SELECT * FROM products WHERE id = ?', [productId], (err, results) => {
+        if (err) {
+            console.error('Error fetching product:', err);
+            return res.status(500).json({ error: 'Database error' });
+        }
+        if (results.length === 0) {
+            return res.status(404).json({ error: 'Product not found' });
+        }
+        res.json(results[0]);
+    });
+});
+
 // Create a new order
 app.post('/api/orders', (req, res) => {
     const { customer_name, customer_email, shipping_address, items, total_amount } = req.body;
